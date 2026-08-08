@@ -44,6 +44,9 @@ ball = GameSprite('tenis_ball.png', 200, 200, 4, 50, 50)
 game = True
 FPS = 60
 clock = time.Clock()
+speed_x = 3
+speed_y = 5
+
 
 while game:
     for e in event.get():
@@ -58,6 +61,18 @@ while game:
 
     player1.update_l()
     player2.update_r()
+
+    #bola gerak secara diagonal
+    ball.rect.x += speed_x
+    ball.rect.y += speed_y
+    #nyentuh bawah/atas mantul
+    if ball.rect.y > height - 50 or ball.rect.y < 0:
+        speed_y *= -1
+
+    #bola nyentuh raket akan mantul
+    if sprite.collide_rect(player1, ball) or sprite.collide_rect(player2, ball):
+        speed_x *= -1
+        speed_y *= -1
     
     display.update()
     clock.tick(FPS)
